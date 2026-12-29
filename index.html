@@ -838,7 +838,7 @@
       <div class="contact-row">
         <button class="contact-item" id="inlineEmailBtn" type="button" title="Click to copy email">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          <span>danielclowes87@gmail.com</span>
+          <span id="emailText"></span>
         </button>
         <span class="divider-dot">·</span>
         <a class="contact-item" href="https://www.linkedin.com/in/danielclowes" target="_blank" rel="noopener noreferrer">
@@ -1126,7 +1126,9 @@
 
   <script>
     (function () {
-      const EMAIL = 'danielclowes87@gmail.com';
+      const EMAIL = ['danielclowes87', 'gmail.com'].join('@');
+      const emailTextEl = document.getElementById('emailText');
+      if (emailTextEl) emailTextEl.textContent = EMAIL;
       const toastEl = document.getElementById('toast');
       let toastTimer = null;
 
