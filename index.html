@@ -717,17 +717,20 @@
       html { scroll-behavior: auto; }
     }
 
-    /* Clean ATS-Friendly Print / PDF Stylesheet */
+    /* Clean ATS-Friendly 2-Page Print / PDF Stylesheet */
     @media print {
       @page {
-        margin: 14mm 15mm;
+        margin: 10mm 12mm;
         size: A4;
       }
 
       html, body {
         background: #ffffff !important;
         color: #111827 !important;
-        font-size: 10pt;
+        font-size: 8.6pt;
+        line-height: 1.38;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .progress-bar,
@@ -744,19 +747,30 @@
         padding: 0;
       }
 
-      .hero { margin-bottom: 18px; }
-      .hero-name { font-size: 24pt; color: #111827; margin-bottom: 4px; }
+      .hero { margin-bottom: 10px; }
+      .hero-name { font-size: 20pt; color: #111827; margin-bottom: 2px; line-height: 1.05; }
       .hero-name span { color: #be123c; }
-      .hero-role { font-size: 11.5pt; color: #374151; margin-bottom: 10px; }
+      .hero-role { font-size: 10pt; color: #374151; margin-bottom: 6px; }
       .hero-role strong { color: #111827; }
-      .contact-row { color: #374151; font-size: 9.5pt; margin-bottom: 14px; }
-      .contact-item { color: #111827; }
-      .contact-item svg { color: #be123c; }
 
-      section { margin-bottom: 18px; }
-      .section-header { margin-bottom: 10px; padding-bottom: 5px; border-bottom: 1px solid #d1d5db; }
-      .section-index { color: #be123c; }
-      .section-title { color: #111827; font-size: 10pt; }
+      .contact-row {
+        color: #374151;
+        font-size: 8.2pt;
+        gap: 4px 10px;
+        margin-bottom: 10px;
+      }
+      .contact-item { color: #111827; padding: 0; gap: 4px; }
+      .contact-item svg { width: 11px; height: 11px; color: #be123c; }
+
+      section { margin-bottom: 10px; }
+      .section-header {
+        margin-bottom: 7px;
+        padding-bottom: 3px;
+        border-bottom: 1px solid #d1d5db;
+        break-after: avoid;
+      }
+      .section-index { color: #be123c; font-size: 8.5pt; }
+      .section-title { color: #111827; font-size: 8.8pt; letter-spacing: 0.08em; }
 
       .summary-card,
       .pillar-card,
@@ -766,43 +780,81 @@
       .edu-card {
         background: #ffffff !important;
         border: 1px solid #e5e7eb !important;
+        border-radius: 6px !important;
         box-shadow: none !important;
         opacity: 1 !important;
-        padding: 12px 14px;
         break-inside: avoid;
       }
 
-      .summary-card::before { background: #be123c; }
-      .summary-card p,
-      .role-bullets li,
-      .pillar-card p,
-      .bridge-card p { color: #1f2937 !important; font-size: 9.5pt; line-height: 1.45; }
-      .summary-card strong,
-      .role-company,
-      .role-bullets strong,
-      .pillar-card h3,
-      .skill-group-title,
-      .bridge-title,
-      .edu-degree { color: #111827 !important; }
-      .role-title,
-      .pillar-label,
-      .edu-years { color: #be123c !important; }
-      .role-meta,
-      .role-context,
-      .edu-school { color: #4b5563 !important; }
+      .summary-card { padding: 9px 12px; }
+      .summary-card::before { background: #be123c; width: 2.5px; }
+      .summary-card p { color: #1f2937 !important; font-size: 8.4pt; line-height: 1.4; }
+      .summary-card p + p { margin-top: 5px; }
 
-      .chip,
-      .role-tag {
+      .pillars-grid { grid-template-columns: repeat(3, 1fr); gap: 7px; }
+      .pillar-card { padding: 8px 10px; }
+      .pillar-label { color: #be123c !important; font-size: 7.2pt; margin-bottom: 2px; }
+      .pillar-card h3 { color: #111827 !important; font-size: 8.8pt; margin-bottom: 3px; }
+      .pillar-card p { color: #374151 !important; font-size: 7.9pt; line-height: 1.35; }
+
+      .skills-grid { grid-template-columns: repeat(2, 1fr); gap: 7px; }
+      .skill-group { padding: 8px 10px; }
+      .skill-group-title { color: #111827 !important; font-size: 8.2pt; margin-bottom: 5px; }
+      .skill-group-title::before { background: #be123c; width: 5px; height: 5px; }
+      .chip-list { gap: 4px; }
+      .chip {
         background: #f9fafb !important;
         border: 1px solid #d1d5db !important;
         color: #1f2937 !important;
-        font-size: 8.2pt;
-        padding: 2px 6px;
+        font-size: 7.3pt;
+        padding: 1.5px 5px;
+        border-radius: 4px;
       }
 
-      .pillars-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-      .skills-grid, .edu-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-      .timeline { gap: 10px; }
+      .timeline { gap: 8px; }
+      .role-card { padding: 10px 12px; }
+      .role-top { margin-bottom: 2px; }
+      .role-company { color: #111827 !important; font-size: 10.5pt; }
+      .role-company span { color: #4b5563 !important; font-size: 8.8pt; }
+      .role-meta { color: #4b5563 !important; font-size: 7.8pt; }
+      .role-title { color: #be123c !important; font-size: 8.6pt; margin-bottom: 4px; }
+      .role-context { color: #4b5563 !important; font-size: 8pt; margin-bottom: 6px; line-height: 1.35; }
+
+      .role-bullets { gap: 3.5px; margin-bottom: 7px; }
+      .role-bullets li {
+        color: #1f2937 !important;
+        font-size: 8.2pt;
+        line-height: 1.38;
+        padding-left: 12px;
+      }
+      .role-bullets li::before { color: #be123c; left: 1px; }
+      .role-bullets strong,
+      .summary-card strong { color: #111827 !important; }
+
+      .role-tags {
+        padding-top: 5px;
+        gap: 4px;
+        border-top: 1px solid #f3f4f6;
+      }
+      .role-tag {
+        background: #f9fafb !important;
+        border: 1px solid #e5e7eb !important;
+        color: #4b5563 !important;
+        font-size: 7pt;
+        padding: 1px 5px;
+        border-radius: 3px;
+      }
+
+      .bridge-card { padding: 8px 12px; border-style: solid !important; }
+      .bridge-header { margin-bottom: 3px; }
+      .bridge-title { color: #111827 !important; font-size: 8.8pt; }
+      .bridge-card p { color: #374151 !important; font-size: 8pt; line-height: 1.36; }
+
+      .edu-grid { grid-template-columns: repeat(2, 1fr); gap: 7px; }
+      .edu-card { padding: 8px 10px; }
+      .edu-degree { color: #111827 !important; font-size: 8.6pt; margin-bottom: 2px; }
+      .edu-school { color: #4b5563 !important; font-size: 7.8pt; margin-bottom: 2px; }
+      .edu-years { color: #be123c !important; font-size: 7.6pt; }
     }
   </style>
 </head>
