@@ -115,6 +115,41 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Language Segmented Toggle */
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      padding: 5px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .lang-btn.active {
+      background: var(--accent-soft);
+      color: #ffe4e6;
+      box-shadow: inset 0 0 0 1px var(--accent-border);
     }
 
     .btn {
@@ -866,16 +901,20 @@
     <div class="topbar">
       <div class="status-pill">
         <span class="status-dot"></span>
-        <span>Madrid &amp; Remote · Open to Forward Deployed Engineer Roles</span>
+        <span data-i18n="status">Madrid &amp; Remote · Open to Forward Deployed Engineer Roles</span>
       </div>
       <div class="actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" type="button" data-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="es">ES</button>
+        </div>
         <button class="btn" id="copyEmailBtn" type="button" title="Copy email address">
           <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span>Copy Email</span>
+          <span data-i18n="copyEmail">Copy Email</span>
         </button>
         <button class="btn btn-accent" id="printBtn" type="button" title="Export clean ATS-friendly PDF">
           <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-          <span>Save PDF</span>
+          <span data-i18n="savePdf">Save PDF</span>
         </button>
       </div>
     </div>
@@ -905,15 +944,15 @@
         <span class="divider-dot">·</span>
         <span class="contact-item" style="cursor: default;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          <span>English &amp; Spanish (Native)</span>
+          <span data-i18n="languages">English &amp; Spanish (Native)</span>
         </span>
       </div>
 
       <div class="summary-card spotlight">
-        <p>
+        <p data-i18n-html="summaryP1">
           Pragmatic builder with <strong>8+ years</strong> shipping full-stack, cloud, and AI systems across startups, consultancies, and global enterprise. My approach is simple: break down ambiguous problems, compose lean, effective solutions from proven building blocks as quickly as possible, and <strong>reinvest the effort saved into architecture, security, and production quality</strong>.
         </p>
-        <p>
+        <p data-i18n-html="summaryP2">
           Today I work at the intersection of <strong>Generative &amp; Agentic AI</strong> (LLMs, Claude Code plugin architectures, custom skills, Model Context Protocol / MCP, Gemini), <strong>serverless cloud &amp; solutions architecture</strong>, and <strong>Forward Deployed Engineering (FDE)</strong>—combining a systems-first foundation (Physics, AWS/GCP, IaC) with deep human literacy (Clinical Psychology, Teaching, HR) to drive technical discovery, align stakeholders, and ship software that actually solves the problem.
         </p>
       </div>
@@ -924,25 +963,25 @@
       <div class="section-header">
         <div class="section-title-group">
           <span class="section-index">01</span>
-          <h2 class="section-title">How I Build</h2>
+          <h2 class="section-title" data-i18n="sec01Title">How I Build</h2>
         </div>
-        <span class="section-hint">FDE operating mindset</span>
+        <span class="section-hint" data-i18n="sec01Hint">FDE operating mindset</span>
       </div>
       <div class="pillars-grid">
         <article class="pillar-card spotlight">
-          <div class="pillar-label">Pragmatic Speed</div>
-          <h3>Compose Fast, Polish Hard</h3>
-          <p>Avoid unnecessary frameworks and reinvention. Assemble lean solutions from managed cloud primitives and reusable IaC, then spend the saved margin on reliability and craft.</p>
+          <div class="pillar-label" data-i18n="p1Label">Pragmatic Speed</div>
+          <h3 data-i18n="p1Title">Compose Fast, Polish Hard</h3>
+          <p data-i18n="p1Body">Avoid unnecessary frameworks and reinvention. Assemble lean solutions from managed cloud primitives and reusable IaC, then spend the saved margin on reliability and craft.</p>
         </article>
         <article class="pillar-card spotlight">
-          <div class="pillar-label">AI Multiplier</div>
-          <h3>Agentic Platforms at Scale</h3>
-          <p>Ship production AI chatbots and architect multi-agent developer platforms (Claude Code plugins, custom skills, MCP servers, parallel code audits) adopted across entire engineering orgs.</p>
+          <div class="pillar-label" data-i18n="p2Label">AI Multiplier</div>
+          <h3 data-i18n="p2Title">Agentic Platforms at Scale</h3>
+          <p data-i18n="p2Body">Ship production AI chatbots and architect multi-agent developer platforms (Claude Code plugins, custom skills, MCP servers, parallel code audits) adopted across entire engineering orgs.</p>
         </article>
         <article class="pillar-card spotlight">
-          <div class="pillar-label">Human + Systems</div>
-          <h3>Bridge Ambiguity to Production</h3>
-          <p>Drop into unfamiliar codebases, teams, or cross-brand orgs, surface the real constraint behind stakeholder requests, and own delivery end-to-end.</p>
+          <div class="pillar-label" data-i18n="p3Label">Human + Systems</div>
+          <h3 data-i18n="p3Title">Bridge Ambiguity to Production</h3>
+          <p data-i18n="p3Body">Drop into unfamiliar codebases, teams, or cross-brand orgs, surface the real constraint behind stakeholder requests, and own delivery end-to-end.</p>
         </article>
       </div>
     </section>
@@ -952,30 +991,30 @@
       <div class="section-header">
         <div class="section-title-group">
           <span class="section-index">02</span>
-          <h2 class="section-title">Core Capabilities</h2>
+          <h2 class="section-title" data-i18n="sec02Title">Core Capabilities</h2>
         </div>
-        <span class="section-hint">Click any skill to highlight matching roles below</span>
+        <span class="section-hint" data-i18n="sec02Hint">Click any skill to highlight matching roles below</span>
       </div>
 
       <div class="skills-grid">
         <div class="skill-group spotlight">
-          <div class="skill-group-title">AI &amp; Agentic Engineering</div>
+          <div class="skill-group-title" data-i18n="sgAi">AI &amp; Agentic Engineering</div>
           <div class="chip-list">
             <button class="chip" data-skill="ai-workflows" type="button">Agentic AI &amp; LLMs</button>
             <button class="chip" data-skill="ai-workflows" type="button">Claude Code &amp; Plugin Architecture</button>
             <button class="chip" data-skill="ai-workflows" type="button">Model Context Protocol (MCP)</button>
             <button class="chip" data-skill="ai-workflows" type="button">Context &amp; Prompt Engineering</button>
-            <button class="chip" data-skill="ai-chatbots" type="button">Conversational AI &amp; Chatbots</button>
+            <button class="chip" data-skill="ai-chatbots" type="button" data-i18n="chipChatbots">Conversational AI &amp; Chatbots</button>
             <button class="chip" data-skill="ai-workflows" type="button">Google Gemini</button>
-            <button class="chip" data-skill="legacy" type="button">AI-Assisted Legacy Modernization</button>
+            <button class="chip" data-skill="legacy" type="button" data-i18n="chipLegacy">AI-Assisted Legacy Modernization</button>
           </div>
         </div>
 
         <div class="skill-group spotlight">
-          <div class="skill-group-title">Cloud, DevOps &amp; IaC</div>
+          <div class="skill-group-title" data-i18n="sgCloud">Cloud, DevOps &amp; IaC</div>
           <div class="chip-list">
             <button class="chip" data-skill="aws" type="button">AWS (Lambda, DynamoDB, Cognito, ECS)</button>
-            <button class="chip" data-skill="aws" type="button">Serverless Architecture</button>
+            <button class="chip" data-skill="aws" type="button" data-i18n="chipServerless">Serverless Architecture</button>
             <button class="chip" data-skill="iac" type="button">Infrastructure as Code (AWS CDK, Terraform)</button>
             <button class="chip" data-skill="gcp" type="button">GCP</button>
             <button class="chip" data-skill="cicd" type="button">CI/CD &amp; DevOps (GitHub Actions)</button>
@@ -984,35 +1023,35 @@
         </div>
 
         <div class="skill-group spotlight">
-          <div class="skill-group-title">Full-Stack &amp; Architecture</div>
+          <div class="skill-group-title" data-i18n="sgFullstack">Full-Stack &amp; Architecture</div>
           <div class="chip-list">
             <button class="chip" data-skill="typescript" type="button">TypeScript</button>
             <button class="chip" data-skill="python" type="button">Python (asyncio)</button>
             <button class="chip" data-skill="react" type="button">React &amp; React Native</button>
             <button class="chip" data-skill="node" type="button">Node.js</button>
-            <button class="chip" data-skill="architecture" type="button">REST APIs &amp; Event-Driven Systems</button>
+            <button class="chip" data-skill="architecture" type="button" data-i18n="chipApis">REST APIs &amp; Event-Driven Systems</button>
             <button class="chip" data-skill="data" type="button">PostgreSQL · MongoDB · DynamoDB</button>
-            <button class="chip" data-skill="testing" type="button">Automated Testing (Jest, Cypress, Pytest)</button>
+            <button class="chip" data-skill="testing" type="button" data-i18n="chipTesting">Automated Testing (Jest, Cypress, Pytest)</button>
           </div>
         </div>
 
         <div class="skill-group spotlight">
-          <div class="skill-group-title">Forward Deployed &amp; Soft Skills</div>
+          <div class="skill-group-title" data-i18n="sgFde">Forward Deployed &amp; Soft Skills</div>
           <div class="chip-list">
             <button class="chip" data-skill="fde" type="button">Forward Deployed Engineering (FDE)</button>
-            <button class="chip" data-skill="stakeholders" type="button">Customer-Facing Technical Discovery</button>
-            <button class="chip" data-skill="architecture" type="button">Solutions Architecture</button>
-            <button class="chip" data-skill="zero-to-one" type="button">0→1 Rapid Prototyping</button>
-            <button class="chip" data-skill="stakeholders" type="button">Stakeholder Alignment</button>
-            <button class="chip" data-skill="cross-brand" type="button">Cross-Functional &amp; Cross-Brand Delivery</button>
-            <button class="chip" data-skill="stakeholders" type="button">Bilingual EN / ES</button>
+            <button class="chip" data-skill="stakeholders" type="button" data-i18n="chipDiscovery">Customer-Facing Technical Discovery</button>
+            <button class="chip" data-skill="architecture" type="button" data-i18n="chipSolutions">Solutions Architecture</button>
+            <button class="chip" data-skill="zero-to-one" type="button" data-i18n="chipProto">0→1 Rapid Prototyping</button>
+            <button class="chip" data-skill="stakeholders" type="button" data-i18n="chipStakeholders">Stakeholder Alignment</button>
+            <button class="chip" data-skill="cross-brand" type="button" data-i18n="chipCrossBrand">Cross-Functional &amp; Cross-Brand Delivery</button>
+            <button class="chip" data-skill="stakeholders" type="button" data-i18n="chipBilingual">Bilingual EN / ES</button>
           </div>
         </div>
       </div>
 
       <div class="filter-banner" id="filterBanner" role="status" aria-live="polite">
         <span id="filterLabel">Highlighting roles matching selection</span>
-        <button class="clear-filter" id="clearFilterBtn" type="button">Clear filter</button>
+        <button class="clear-filter" id="clearFilterBtn" type="button" data-i18n="clearFilter">Clear filter</button>
       </div>
     </section>
 
@@ -1021,9 +1060,9 @@
       <div class="section-header">
         <div class="section-title-group">
           <span class="section-index">03</span>
-          <h2 class="section-title">Experience</h2>
+          <h2 class="section-title" data-i18n="sec03Title">Experience</h2>
         </div>
-        <span class="section-hint">8+ years engineering · fintech, enterprise &amp; startups</span>
+        <span class="section-hint" data-i18n="sec03Hint">8+ years engineering · fintech, enterprise &amp; startups</span>
       </div>
 
       <div class="timeline" id="timeline">
@@ -1031,18 +1070,18 @@
         <article class="role-card spotlight" data-skills="ai-workflows ai-chatbots legacy aws cdk iac cicd typescript react node fde stakeholders zero-to-one cross-brand architecture">
           <div class="role-top">
             <h3 class="role-company">Bolster <span>/ Credit Saint</span></h3>
-            <span class="role-meta">Nov 2022 – Present · 4+ yrs</span>
+            <span class="role-meta" data-i18n="bolsterDates">Nov 2022 – Present · 4+ yrs</span>
           </div>
-          <div class="role-title">Senior Full Stack Engineer · Cross-Company AI &amp; Systems</div>
-          <p class="role-context">
+          <div class="role-title" data-i18n="bolsterTitle">Senior Full Stack Engineer · Cross-Company AI &amp; Systems</div>
+          <p class="role-context" data-i18n="bolsterContext">
             Self-serve credit repair &amp; personal finance platform launched as a startup inside Credit Saint, expanding into cross-company AI and multi-brand engineering.
           </p>
           <ul class="role-bullets">
-            <li><strong>Lean serverless fintech core:</strong> Built and evolved a production mobile and cloud platform (<strong>React Native</strong> + framework-less <strong>TypeScript</strong> on <strong>AWS Lambda, DynamoDB, Cognito &amp; ECS</strong>), intentionally favoring managed cloud primitives over heavy frameworks to ship rapidly without sacrificing reliability.</li>
-            <li><strong>Production conversational AI:</strong> Architected and delivered customer-facing <strong>LLM-powered AI chatbots</strong>—starting with personalized credit guidance and analysis, then expanding into interactive customer onboarding and continuous new capabilities.</li>
-            <li><strong>AI-first DevEx platform (initiator):</strong> Initiated and architected an internal <strong>Claude Code plugin marketplace</strong> (expanded with team contributions to <strong>7 plugins, 50+ skills, 30+ specialized agents, and an internal API MCP server</strong>)—featuring 5-phase spec-driven development (SDD), cross-plugin auto-discovery, multi-persona parallel code audits, and zero-config repo detection adopted across Mobile, Backend, QA, and Product squads.</li>
-            <li><strong>Cross-company FDE scope:</strong> Expanded beyond Bolster to lead <strong>cross-brand integrations</strong> and <strong>legacy codebase migrations</strong> across parent company Credit Saint, aligning disparate teams and systems under live production constraints.</li>
-            <li><strong>Infrastructure &amp; delivery automation:</strong> Authored extensive Infrastructure as Code with <strong>AWS CDK</strong> and automated <strong>GitHub Actions</strong> CI/CD pipelines across multi-environment releases.</li>
+            <li data-i18n-html="bolsterB1"><strong>Lean serverless fintech core:</strong> Built and evolved a production mobile and cloud platform (<strong>React Native</strong> + framework-less <strong>TypeScript</strong> on <strong>AWS Lambda, DynamoDB, Cognito &amp; ECS</strong>), intentionally favoring managed cloud primitives over heavy frameworks to ship rapidly without sacrificing reliability.</li>
+            <li data-i18n-html="bolsterB2"><strong>Production conversational AI:</strong> Architected and delivered customer-facing <strong>LLM-powered AI chatbots</strong>—starting with personalized credit guidance and analysis, then expanding into interactive customer onboarding and continuous new capabilities.</li>
+            <li data-i18n-html="bolsterB3"><strong>AI-first DevEx platform (initiator):</strong> Initiated and architected an internal <strong>Claude Code plugin marketplace</strong> (expanded with team contributions to <strong>7 plugins, 50+ skills, 30+ specialized agents, and an internal API MCP server</strong>)—featuring 5-phase spec-driven development (SDD), cross-plugin auto-discovery, multi-persona parallel code audits, and zero-config repo detection adopted across Mobile, Backend, QA, and Product squads.</li>
+            <li data-i18n-html="bolsterB4"><strong>Cross-company FDE scope:</strong> Expanded beyond Bolster to lead <strong>cross-brand integrations</strong> and <strong>legacy codebase migrations</strong> across parent company Credit Saint, aligning disparate teams and systems under live production constraints.</li>
+            <li data-i18n-html="bolsterB5"><strong>Infrastructure &amp; delivery automation:</strong> Authored extensive Infrastructure as Code with <strong>AWS CDK</strong> and automated <strong>GitHub Actions</strong> CI/CD pipelines across multi-environment releases.</li>
           </ul>
           <div class="role-tags">
             <span class="role-tag" data-tag="ai-chatbots">AI Chatbots</span>
@@ -1052,8 +1091,8 @@
             <span class="role-tag" data-tag="aws">AWS Lambda · DynamoDB · ECS · Cognito</span>
             <span class="role-tag" data-tag="iac">AWS CDK</span>
             <span class="role-tag" data-tag="cicd">GitHub Actions</span>
-            <span class="role-tag" data-tag="cross-brand">Cross-Brand Integrations</span>
-            <span class="role-tag" data-tag="legacy">Legacy Migration</span>
+            <span class="role-tag" data-tag="cross-brand" data-i18n="tagCrossBrand">Cross-Brand Integrations</span>
+            <span class="role-tag" data-tag="legacy" data-i18n="tagLegacy">Legacy Migration</span>
           </div>
         </article>
 
@@ -1061,16 +1100,16 @@
         <article class="role-card spotlight" data-skills="gcp terraform iac cicd typescript python data architecture">
           <div class="role-top">
             <h3 class="role-company">IKEA <span>/ Madrid</span></h3>
-            <span class="role-meta">Jun 2021 – Nov 2022 · 1 yr 6 mos</span>
+            <span class="role-meta" data-i18n="ikeaDates">Jun 2021 – Nov 2022 · 1 yr 6 mos</span>
           </div>
-          <div class="role-title">Software Engineer · Cloud Architecture, Data &amp; IaC</div>
-          <p class="role-context">
+          <div class="role-title" data-i18n="ikeaTitle">Software Engineer · Cloud Architecture, Data &amp; IaC</div>
+          <p class="role-context" data-i18n="ikeaContext">
             Enterprise-scale cloud architecture, data engineering, and reusable platform automation on Google Cloud.
           </p>
           <ul class="role-bullets">
-            <li><strong>GCP architecture &amp; data pipelines:</strong> Designed cloud-native architectures and data engineering workflows with <strong>BigQuery</strong> and <strong>DataFlow</strong>, writing maintainable <strong>Python</strong> and <strong>TypeScript</strong> following Clean Code principles.</li>
-            <li><strong>Reusable IaC at enterprise scale:</strong> Built modular <strong>Terraform</strong> infrastructure with config-driven multi-environment deployments hardened to enterprise cybersecurity standards.</li>
-            <li><strong>Platform CI/CD standardization:</strong> Engineered reusable <strong>GitHub Actions</strong> workflows and custom actions supporting both mono-repo and multi-repo engineering teams.</li>
+            <li data-i18n-html="ikeaB1"><strong>GCP architecture &amp; data pipelines:</strong> Designed cloud-native architectures and data engineering workflows with <strong>BigQuery</strong> and <strong>DataFlow</strong>, writing maintainable <strong>Python</strong> and <strong>TypeScript</strong> following Clean Code principles.</li>
+            <li data-i18n-html="ikeaB2"><strong>Reusable IaC at enterprise scale:</strong> Built modular <strong>Terraform</strong> infrastructure with config-driven multi-environment deployments hardened to enterprise cybersecurity standards.</li>
+            <li data-i18n-html="ikeaB3"><strong>Platform CI/CD standardization:</strong> Engineered reusable <strong>GitHub Actions</strong> workflows and custom actions supporting both mono-repo and multi-repo engineering teams.</li>
           </ul>
           <div class="role-tags">
             <span class="role-tag" data-tag="gcp">GCP · BigQuery · DataFlow</span>
@@ -1078,7 +1117,7 @@
             <span class="role-tag" data-tag="cicd">GitHub Actions</span>
             <span class="role-tag" data-tag="python">Python</span>
             <span class="role-tag" data-tag="typescript">TypeScript</span>
-            <span class="role-tag" data-tag="architecture">Cloud Architecture</span>
+            <span class="role-tag" data-tag="architecture" data-i18n="tagCloudArch">Cloud Architecture</span>
           </div>
         </article>
 
@@ -1086,16 +1125,16 @@
         <article class="role-card spotlight" data-skills="aws docker cicd typescript python react node data testing fde stakeholders zero-to-one architecture">
           <div class="role-top">
             <h3 class="role-company">intelygenz <span>/ Madrid</span></h3>
-            <span class="role-meta">Feb 2019 – Jun 2021 · 2 yrs 5 mos</span>
+            <span class="role-meta" data-i18n="intelyDates">Feb 2019 – Jun 2021 · 2 yrs 5 mos</span>
           </div>
-          <div class="role-title">Software Engineer · Startup Product &amp; Cloud Delivery</div>
-          <p class="role-context">
+          <div class="role-title" data-i18n="intelyTitle">Software Engineer · Startup Product &amp; Cloud Delivery</div>
+          <p class="role-context" data-i18n="intelyContext">
             High-velocity startup engagements—building solid, production-ready foundations rapidly across backend, frontend, cloud, and automation.
           </p>
           <ul class="role-bullets">
-            <li><strong>0→1 startup execution:</strong> Embedded with startup clients to establish durable technical foundations fast—owning architecture, backend, frontend, and process automation across diverse domains and stacks.</li>
-            <li><strong>Cloud-native &amp; data automation:</strong> Delivered <strong>AWS</strong> applications (<strong>Lambda, Glue, Kinesis</strong>) and containerized services (<strong>Docker</strong>) powering ETL pipelines, automated analytics, notifications, and reporting.</li>
-            <li><strong>Polyglot full-stack &amp; quality rigor:</strong> Shipped production systems in <strong>TypeScript/JS (Node, React, Vue)</strong>, <strong>Python (asyncio, FastAPI, Django, Flask)</strong>, and <strong>Go</strong> backed by <strong>PostgreSQL, MongoDB &amp; NATS</strong>, with Clean Architecture, CI/CD (<strong>GitLab CI, Bitbucket Pipelines</strong>), and automated test suites (<strong>Jest, Cypress, Testing Library, Pytest</strong>).</li>
+            <li data-i18n-html="intelyB1"><strong>0→1 startup execution:</strong> Embedded with startup clients to establish durable technical foundations fast—owning architecture, backend, frontend, and process automation across diverse domains and stacks.</li>
+            <li data-i18n-html="intelyB2"><strong>Cloud-native &amp; data automation:</strong> Delivered <strong>AWS</strong> applications (<strong>Lambda, Glue, Kinesis</strong>) and containerized services (<strong>Docker</strong>) powering ETL pipelines, automated analytics, notifications, and reporting.</li>
+            <li data-i18n-html="intelyB3"><strong>Polyglot full-stack &amp; quality rigor:</strong> Shipped production systems in <strong>TypeScript/JS (Node, React, Vue)</strong>, <strong>Python (asyncio, FastAPI, Django, Flask)</strong>, and <strong>Go</strong> backed by <strong>PostgreSQL, MongoDB &amp; NATS</strong>, with Clean Architecture, CI/CD (<strong>GitLab CI, Bitbucket Pipelines</strong>), and automated test suites (<strong>Jest, Cypress, Testing Library, Pytest</strong>).</li>
           </ul>
           <div class="role-tags">
             <span class="role-tag" data-tag="zero-to-one">0→1 Startups</span>
@@ -1104,7 +1143,7 @@
             <span class="role-tag" data-tag="typescript">TypeScript · Node · React · Vue</span>
             <span class="role-tag" data-tag="python">Python · FastAPI · Django</span>
             <span class="role-tag" data-tag="testing">Jest · Cypress · Pytest</span>
-            <span class="role-tag" data-tag="data">ETL &amp; Automation</span>
+            <span class="role-tag" data-tag="data" data-i18n="tagEtl">ETL &amp; Automation</span>
           </div>
         </article>
 
@@ -1112,11 +1151,11 @@
         <article class="role-card spotlight" data-skills="python typescript">
           <div class="role-top">
             <h3 class="role-company">Opinno <span>/ Madrid</span></h3>
-            <span class="role-meta">Jul 2018 – Feb 2019 · 8 mos</span>
+            <span class="role-meta" data-i18n="opinnoDates">Jul 2018 – Feb 2019 · 8 mos</span>
           </div>
           <div class="role-title">Python Developer</div>
           <ul class="role-bullets">
-            <li>Delivered Agile web applications built on <strong>Python / Django</strong> (MVC architecture) with responsive frontends in Sass and vanilla JavaScript.</li>
+            <li data-i18n-html="opinnoB1">Delivered Agile web applications built on <strong>Python / Django</strong> (MVC architecture) with responsive frontends in Sass and vanilla JavaScript.</li>
           </ul>
           <div class="role-tags">
             <span class="role-tag" data-tag="python">Python · Django</span>
@@ -1127,10 +1166,10 @@
         <!-- Earlier Career Bridge -->
         <article class="bridge-card" data-skills="stakeholders fde">
           <div class="bridge-header">
-            <span class="bridge-title">Earlier Career · Human Resources &amp; Teaching</span>
-            <span class="role-meta">2014 – 2018 · Inspiralia &amp; KidsBrain Group</span>
+            <span class="bridge-title" data-i18n="bridgeTitle">Earlier Career · Human Resources &amp; Teaching</span>
+            <span class="role-meta" data-i18n="bridgeDates">2014 – 2018 · Inspiralia &amp; KidsBrain Group</span>
           </div>
-          <p>
+          <p data-i18n-html="bridgeBody">
             Four years as an <strong>HR Specialist</strong> and <strong>Teacher</strong> prior to transitioning into software engineering—honing stakeholder discovery, empathy, clear communication, and coaching skills that directly underpin my customer-facing Forward Deployed Engineering work.
           </p>
         </article>
@@ -1142,29 +1181,29 @@
       <div class="section-header">
         <div class="section-title-group">
           <span class="section-index">04</span>
-          <h2 class="section-title">Education &amp; Foundations</h2>
+          <h2 class="section-title" data-i18n="sec04Title">Education &amp; Foundations</h2>
         </div>
-        <span class="section-hint">Analytical + human-centered training</span>
+        <span class="section-hint" data-i18n="sec04Hint">Analytical + human-centered training</span>
       </div>
 
       <div class="edu-grid">
         <div class="edu-card spotlight">
-          <div class="edu-degree">B.Sc. in Psychology (Clinical Psychology)</div>
+          <div class="edu-degree" data-i18n="edu1">B.Sc. in Psychology (Clinical Psychology)</div>
           <div class="edu-school">Universidad Nacional de Educación a Distancia (U.N.E.D.)</div>
           <div class="edu-years">2010 – 2015</div>
         </div>
         <div class="edu-card spotlight">
-          <div class="edu-degree">Physics (3 Years Completed)</div>
+          <div class="edu-degree" data-i18n="edu2">Physics (3 Years Completed)</div>
           <div class="edu-school">Universidad Complutense de Madrid</div>
           <div class="edu-years">2006 – 2010</div>
         </div>
         <div class="edu-card spotlight">
-          <div class="edu-degree">Full-Stack MEAN &amp; JavaScript Professional Courses</div>
+          <div class="edu-degree" data-i18n="edu3">Full-Stack MEAN &amp; JavaScript Professional Courses</div>
           <div class="edu-school">Asociación AEPI</div>
           <div class="edu-years">2018 – 2019</div>
         </div>
         <div class="edu-card spotlight">
-          <div class="edu-degree">Web Development &amp; Publishing Professional Certificate</div>
+          <div class="edu-degree" data-i18n="edu4">Web Development &amp; Publishing Professional Certificate</div>
           <div class="edu-school">Comunidad de Madrid</div>
           <div class="edu-years">2018</div>
         </div>
@@ -1172,8 +1211,8 @@
     </section>
 
     <footer>
-      <span>Daniel Clowes · Madrid, Spain</span>
-      <span>Built with clean HTML/CSS/JS · Press ⌘P / Ctrl+P for ATS PDF</span>
+      <span data-i18n="footerLeft">Daniel Clowes · Madrid, Spain</span>
+      <span data-i18n="footerRight">Built with clean HTML/CSS/JS · Press ⌘P / Ctrl+P for ATS PDF</span>
     </footer>
   </main>
 
@@ -1184,6 +1223,169 @@
       const EMAIL = ['danielclowes87', 'gmail.com'].join('@');
       const emailTextEl = document.getElementById('emailText');
       if (emailTextEl) emailTextEl.textContent = EMAIL;
+
+      const TRANSLATIONS = {
+        en: {
+          pageTitle: 'Daniel Clowes — Forward Deployed Engineer & Senior Full-Stack Builder',
+          status: 'Madrid & Remote · Open to Forward Deployed Engineer Roles',
+          copyEmail: 'Copy Email',
+          savePdf: 'Save PDF',
+          copiedToast: 'Copied ' + EMAIL,
+          languages: 'English & Spanish (Native)',
+          summaryP1: 'Pragmatic builder with <strong>8+ years</strong> shipping full-stack, cloud, and AI systems across startups, consultancies, and global enterprise. My approach is simple: break down ambiguous problems, compose lean, effective solutions from proven building blocks as quickly as possible, and <strong>reinvest the effort saved into architecture, security, and production quality</strong>.',
+          summaryP2: 'Today I work at the intersection of <strong>Generative &amp; Agentic AI</strong> (LLMs, Claude Code plugin architectures, custom skills, Model Context Protocol / MCP, Gemini), <strong>serverless cloud &amp; solutions architecture</strong>, and <strong>Forward Deployed Engineering (FDE)</strong>—combining a systems-first foundation (Physics, AWS/GCP, IaC) with deep human literacy (Clinical Psychology, Teaching, HR) to drive technical discovery, align stakeholders, and ship software that actually solves the problem.',
+          sec01Title: 'How I Build',
+          sec01Hint: 'FDE operating mindset',
+          p1Label: 'Pragmatic Speed',
+          p1Title: 'Compose Fast, Polish Hard',
+          p1Body: 'Avoid unnecessary frameworks and reinvention. Assemble lean solutions from managed cloud primitives and reusable IaC, then spend the saved margin on reliability and craft.',
+          p2Label: 'AI Multiplier',
+          p2Title: 'Agentic Platforms at Scale',
+          p2Body: 'Ship production AI chatbots and architect multi-agent developer platforms (Claude Code plugins, custom skills, MCP servers, parallel code audits) adopted across entire engineering orgs.',
+          p3Label: 'Human + Systems',
+          p3Title: 'Bridge Ambiguity to Production',
+          p3Body: 'Drop into unfamiliar codebases, teams, or cross-brand orgs, surface the real constraint behind stakeholder requests, and own delivery end-to-end.',
+          sec02Title: 'Core Capabilities',
+          sec02Hint: 'Click any skill to highlight matching roles below',
+          sgAi: 'AI & Agentic Engineering',
+          sgCloud: 'Cloud, DevOps & IaC',
+          sgFullstack: 'Full-Stack & Architecture',
+          sgFde: 'Forward Deployed & Soft Skills',
+          chipChatbots: 'Conversational AI & Chatbots',
+          chipLegacy: 'AI-Assisted Legacy Modernization',
+          chipServerless: 'Serverless Architecture',
+          chipApis: 'REST APIs & Event-Driven Systems',
+          chipTesting: 'Automated Testing (Jest, Cypress, Pytest)',
+          chipDiscovery: 'Customer-Facing Technical Discovery',
+          chipSolutions: 'Solutions Architecture',
+          chipProto: '0→1 Rapid Prototyping',
+          chipStakeholders: 'Stakeholder Alignment',
+          chipCrossBrand: 'Cross-Functional & Cross-Brand Delivery',
+          chipBilingual: 'Bilingual EN / ES',
+          clearFilter: 'Clear filter',
+          filterMatch: (n, label) => `Showing ${n} matching role${n === 1 ? '' : 's'} for "${label}"`,
+          sec03Title: 'Experience',
+          sec03Hint: '8+ years engineering · fintech, enterprise & startups',
+          bolsterDates: 'Nov 2022 – Present · 4+ yrs',
+          bolsterTitle: 'Senior Full Stack Engineer · Cross-Company AI & Systems',
+          bolsterContext: 'Self-serve credit repair & personal finance platform launched as a startup inside Credit Saint, expanding into cross-company AI and multi-brand engineering.',
+          bolsterB1: '<strong>Lean serverless fintech core:</strong> Built and evolved a production mobile and cloud platform (<strong>React Native</strong> + framework-less <strong>TypeScript</strong> on <strong>AWS Lambda, DynamoDB, Cognito &amp; ECS</strong>), intentionally favoring managed cloud primitives over heavy frameworks to ship rapidly without sacrificing reliability.',
+          bolsterB2: '<strong>Production conversational AI:</strong> Architected and delivered customer-facing <strong>LLM-powered AI chatbots</strong>—starting with personalized credit guidance and analysis, then expanding into interactive customer onboarding and continuous new capabilities.',
+          bolsterB3: '<strong>AI-first DevEx platform (initiator):</strong> Initiated and architected an internal <strong>Claude Code plugin marketplace</strong> (expanded with team contributions to <strong>7 plugins, 50+ skills, 30+ specialized agents, and an internal API MCP server</strong>)—featuring 5-phase spec-driven development (SDD), cross-plugin auto-discovery, multi-persona parallel code audits, and zero-config repo detection adopted across Mobile, Backend, QA, and Product squads.',
+          bolsterB4: '<strong>Cross-company FDE scope:</strong> Expanded beyond Bolster to lead <strong>cross-brand integrations</strong> and <strong>legacy codebase migrations</strong> across parent company Credit Saint, aligning disparate teams and systems under live production constraints.',
+          bolsterB5: '<strong>Infrastructure &amp; delivery automation:</strong> Authored extensive Infrastructure as Code with <strong>AWS CDK</strong> and automated <strong>GitHub Actions</strong> CI/CD pipelines across multi-environment releases.',
+          tagCrossBrand: 'Cross-Brand Integrations',
+          tagLegacy: 'Legacy Migration',
+          ikeaDates: 'Jun 2021 – Nov 2022 · 1 yr 6 mos',
+          ikeaTitle: 'Software Engineer · Cloud Architecture, Data & IaC',
+          ikeaContext: 'Enterprise-scale cloud architecture, data engineering, and reusable platform automation on Google Cloud.',
+          ikeaB1: '<strong>GCP architecture &amp; data pipelines:</strong> Designed cloud-native architectures and data engineering workflows with <strong>BigQuery</strong> and <strong>DataFlow</strong>, writing maintainable <strong>Python</strong> and <strong>TypeScript</strong> following Clean Code principles.',
+          ikeaB2: '<strong>Reusable IaC at enterprise scale:</strong> Built modular <strong>Terraform</strong> infrastructure with config-driven multi-environment deployments hardened to enterprise cybersecurity standards.',
+          ikeaB3: '<strong>Platform CI/CD standardization:</strong> Engineered reusable <strong>GitHub Actions</strong> workflows and custom actions supporting both mono-repo and multi-repo engineering teams.',
+          tagCloudArch: 'Cloud Architecture',
+          intelyDates: 'Feb 2019 – Jun 2021 · 2 yrs 5 mos',
+          intelyTitle: 'Software Engineer · Startup Product & Cloud Delivery',
+          intelyContext: 'High-velocity startup engagements—building solid, production-ready foundations rapidly across backend, frontend, cloud, and automation.',
+          intelyB1: '<strong>0→1 startup execution:</strong> Embedded with startup clients to establish durable technical foundations fast—owning architecture, backend, frontend, and process automation across diverse domains and stacks.',
+          intelyB2: '<strong>Cloud-native &amp; data automation:</strong> Delivered <strong>AWS</strong> applications (<strong>Lambda, Glue, Kinesis</strong>) and containerized services (<strong>Docker</strong>) powering ETL pipelines, automated analytics, notifications, and reporting.',
+          intelyB3: '<strong>Polyglot full-stack &amp; quality rigor:</strong> Shipped production systems in <strong>TypeScript/JS (Node, React, Vue)</strong>, <strong>Python (asyncio, FastAPI, Django, Flask)</strong>, and <strong>Go</strong> backed by <strong>PostgreSQL, MongoDB &amp; NATS</strong>, with Clean Architecture, CI/CD (<strong>GitLab CI, Bitbucket Pipelines</strong>), and automated test suites (<strong>Jest, Cypress, Testing Library, Pytest</strong>).',
+          tagEtl: 'ETL & Automation',
+          opinnoDates: 'Jul 2018 – Feb 2019 · 8 mos',
+          opinnoB1: 'Delivered Agile web applications built on <strong>Python / Django</strong> (MVC architecture) with responsive frontends in Sass and vanilla JavaScript.',
+          bridgeTitle: 'Earlier Career · Human Resources & Teaching',
+          bridgeDates: '2014 – 2018 · Inspiralia & KidsBrain Group',
+          bridgeBody: 'Four years as an <strong>HR Specialist</strong> and <strong>Teacher</strong> prior to transitioning into software engineering—honing stakeholder discovery, empathy, clear communication, and coaching skills that directly underpin my customer-facing Forward Deployed Engineering work.',
+          sec04Title: 'Education & Foundations',
+          sec04Hint: 'Analytical + human-centered training',
+          edu1: 'B.Sc. in Psychology (Clinical Psychology)',
+          edu2: 'Physics (3 Years Completed)',
+          edu3: 'Full-Stack MEAN & JavaScript Professional Courses',
+          edu4: 'Web Development & Publishing Professional Certificate',
+          footerLeft: 'Daniel Clowes · Madrid, Spain',
+          footerRight: 'Built with clean HTML/CSS/JS · Press ⌘P / Ctrl+P for ATS PDF'
+        },
+        es: {
+          pageTitle: 'Daniel Clowes — Forward Deployed Engineer & Senior Full-Stack Builder',
+          status: 'Madrid y Remoto · Abierto a roles de Forward Deployed Engineer',
+          copyEmail: 'Copiar email',
+          savePdf: 'Guardar PDF',
+          copiedToast: 'Copiado ' + EMAIL,
+          languages: 'Inglés y Español (Nativos)',
+          summaryP1: 'Builder pragmático con <strong>más de 8 años</strong> desarrollando sistemas full-stack, cloud e IA en startups, consultoras y gran empresa. Mi enfoque es sencillo: descomponer problemas ambiguos, construir soluciones simples y eficaces a partir de bloques probados lo más rápido posible, y <strong>reinvertir el esfuerzo ahorrado en arquitectura, seguridad y calidad en producción</strong>.',
+          summaryP2: 'Hoy trabajo en la intersección de la <strong>IA generativa y agéntica</strong> (LLMs, arquitectura de plugins en Claude Code, custom skills, Model Context Protocol / MCP, Gemini), la <strong>arquitectura cloud serverless y de soluciones</strong>, y la <strong>Forward Deployed Engineering (FDE)</strong>—combinando una base sistémica (Física, AWS/GCP, IaC) con una sólida formación orientada a personas (Psicología Clínica, Docencia, RRHH) para liderar el discovery técnico, alinear a stakeholders y entregar software que resuelve el problema real.',
+          sec01Title: 'Cómo construyo',
+          sec01Hint: 'Mentalidad operativa FDE',
+          p1Label: 'Velocidad pragmática',
+          p1Title: 'Construir rápido, pulir a fondo',
+          p1Body: 'Evitar frameworks innecesarios y reinventar la rueda. Componer soluciones ligeras sobre primitivos cloud gestionados e IaC reutilizable, dedicando el margen ahorrado a fiabilidad y calidad.',
+          p2Label: 'Multiplicador IA',
+          p2Title: 'Plataformas agénticas a escala',
+          p2Body: 'Desplegar chatbots de IA en producción y diseñar plataformas multi-agente (plugins de Claude Code, custom skills, servidores MCP, auditorías de código en paralelo) adoptadas por toda la organización.',
+          p3Label: 'Personas + Sistemas',
+          p3Title: 'De la ambigüedad a producción',
+          p3Body: 'Integrarme en codebases, equipos u organizaciones multimarca desconocidas, detectar el cuello de botella real detrás de cada requisito y asumir la entrega de principio a fin.',
+          sec02Title: 'Capacidades clave',
+          sec02Hint: 'Haz clic en cualquier skill para resaltar los roles relacionados',
+          sgAi: 'IA e Ingeniería Agéntica',
+          sgCloud: 'Cloud, DevOps e IaC',
+          sgFullstack: 'Full-Stack y Arquitectura',
+          sgFde: 'Forward Deployed y Soft Skills',
+          chipChatbots: 'IA Conversacional y Chatbots',
+          chipLegacy: 'Modernización Legacy con IA',
+          chipServerless: 'Arquitectura Serverless',
+          chipApis: 'APIs REST y Sistemas Event-Driven',
+          chipTesting: 'Testing Automatizado (Jest, Cypress, Pytest)',
+          chipDiscovery: 'Discovery Técnico con Clientes',
+          chipSolutions: 'Arquitectura de Soluciones',
+          chipProto: 'Prototipado Rápido 0→1',
+          chipStakeholders: 'Alineación de Stakeholders',
+          chipCrossBrand: 'Entrega Transversal y Multimarca',
+          chipBilingual: 'Bilingüe EN / ES',
+          clearFilter: 'Quitar filtro',
+          filterMatch: (n, label) => `Mostrando ${n} ${n === 1 ? 'rol coincidente' : 'roles coincidentes'} para "${label}"`,
+          sec03Title: 'Experiencia',
+          sec03Hint: '8+ años en ingeniería · fintech, gran empresa y startups',
+          bolsterDates: 'Nov 2022 – Actualidad · 4+ años',
+          bolsterTitle: 'Senior Full Stack Engineer · IA Transversal y Sistemas',
+          bolsterContext: 'Plataforma fintech de mejora de crédito y finanzas personales lanzada como startup dentro de Credit Saint, evolucionando hacia ingeniería transversal de IA e integraciones multimarca.',
+          bolsterB1: '<strong>Core fintech serverless y ligero:</strong> Diseño y evolución de plataforma móvil y cloud en producción (<strong>React Native</strong> + <strong>TypeScript</strong> sin frameworks sobre <strong>AWS Lambda, DynamoDB, Cognito y ECS</strong>), priorizando primitivos cloud gestionados frente a frameworks pesados para entregar rápido sin comprometer la fiabilidad.',
+          bolsterB2: '<strong>IA conversacional en producción:</strong> Arquitectura y despliegue de <strong>chatbots de IA basados en LLMs</strong> orientados a clientes—empezando por asesoramiento y análisis personalizado de crédito, y ampliándose a onboarding interactivo y nuevas capacidades continuas.',
+          bolsterB3: '<strong>Plataforma DevEx AI-first (iniciador):</strong> Impulsor y arquitecto de un <strong>marketplace interno de plugins para Claude Code</strong> (ampliado junto al equipo hasta <strong>7 plugins, 50+ skills, 30+ agentes especializados y un servidor MCP para APIs internas</strong>), con flujos spec-driven (SDD) en 5 fases, autodescubrimiento entre plugins, auditorías multi-persona en paralelo y detección zero-config adoptado por equipos de Mobile, Backend, QA y Producto.',
+          bolsterB4: '<strong>Alcance FDE transversal:</strong> Expansión más allá de Bolster para liderar <strong>integraciones multimarca</strong> y <strong>migraciones de código legacy</strong> en la matriz Credit Saint, alineando equipos y sistemas heterogéneos bajo restricciones reales de producción.',
+          bolsterB5: '<strong>Infraestructura y automatización CI/CD:</strong> Infraestructura como Código con <strong>AWS CDK</strong> y pipelines automatizados en <strong>GitHub Actions</strong> para despliegues multientorno.',
+          tagCrossBrand: 'Integraciones Multimarca',
+          tagLegacy: 'Migración Legacy',
+          ikeaDates: 'Jun 2021 – Nov 2022 · 1 año 6 meses',
+          ikeaTitle: 'Software Engineer · Arquitectura Cloud, Datos e IaC',
+          ikeaContext: 'Arquitectura cloud a escala enterprise, ingeniería de datos y automatización de plataforma reutilizable en Google Cloud.',
+          ikeaB1: '<strong>Arquitectura GCP y pipelines de datos:</strong> Diseño de arquitecturas cloud-native y flujos de datos con <strong>BigQuery</strong> y <strong>DataFlow</strong>, desarrollando código mantenible en <strong>Python</strong> y <strong>TypeScript</strong> bajo principios de Clean Code.',
+          ikeaB2: '<strong>IaC reutilizable a escala enterprise:</strong> Construcción de infraestructura modular en <strong>Terraform</strong> con despliegues multientorno guiados por configuración y endurecidos según estándares de ciberseguridad.',
+          ikeaB3: '<strong>Estandarización CI/CD de plataforma:</strong> Desarrollo de workflows y custom actions reutilizables en <strong>GitHub Actions</strong> para equipos en arquitecturas mono-repo y multi-repo.',
+          tagCloudArch: 'Arquitectura Cloud',
+          intelyDates: 'Feb 2019 – Jun 2021 · 2 años 5 meses',
+          intelyTitle: 'Software Engineer · Producto Startup y Entrega Cloud',
+          intelyContext: 'Proyectos de alta velocidad para startups—construyendo bases técnicas sólidas rápidamente en backend, frontend, cloud y automatización.',
+          intelyB1: '<strong>Ejecución 0→1 para startups:</strong> Integración directa con startups cliente para levantar cimientos técnicos duraderos con rapidez—asumiendo arquitectura, backend, frontend y automatización de procesos en stacks y dominios diversos.',
+          intelyB2: '<strong>Cloud-native y automatización de datos:</strong> Entrega de aplicaciones en <strong>AWS</strong> (<strong>Lambda, Glue, Kinesis</strong>) y servicios contenedorizados (<strong>Docker</strong>) para pipelines ETL, analítica automatizada, notificaciones y reporting.',
+          intelyB3: '<strong>Full-stack políglota y rigor de calidad:</strong> Sistemas en producción en <strong>TypeScript/JS (Node, React, Vue)</strong>, <strong>Python (asyncio, FastAPI, Django, Flask)</strong> y <strong>Go</strong> sobre <strong>PostgreSQL, MongoDB y NATS</strong>, con Clean Architecture, CI/CD (<strong>GitLab CI, Bitbucket Pipelines</strong>) y suites de testing automatizado (<strong>Jest, Cypress, Testing Library, Pytest</strong>).',
+          tagEtl: 'ETL y Automatización',
+          opinnoDates: 'Jul 2018 – Feb 2019 · 8 meses',
+          opinnoB1: 'Desarrollo Agile de aplicaciones web en <strong>Python / Django</strong> (arquitectura MVC) con frontends responsive en Sass y JavaScript vanilla.',
+          bridgeTitle: 'Etapa anterior · Recursos Humanos y Docencia',
+          bridgeDates: '2014 – 2018 · Inspiralia y KidsBrain Group',
+          bridgeBody: 'Cuatro años como <strong>Especialista de RRHH</strong> y <strong>Docente</strong> antes de dar el salto a la ingeniería de software—forjando habilidades de discovery con stakeholders, empatía, comunicación clara y formación que hoy sostienen mi trabajo como Forward Deployed Engineer.',
+          sec04Title: 'Formación',
+          sec04Hint: 'Base analítica y orientada a personas',
+          edu1: 'Grado en Psicología (Mención en Psicología Clínica)',
+          edu2: 'Ciencias Físicas (3 años completados)',
+          edu3: 'Cursos Profesionales Full-Stack MEAN y JavaScript',
+          edu4: 'Certificado de Profesionalidad en Confección y Publicación de Páginas Web',
+          footerLeft: 'Daniel Clowes · Madrid, España',
+          footerRight: 'Hecho con HTML/CSS/JS limpio · Pulsa ⌘P / Ctrl+P para PDF ATS'
+        }
+      };
+
+      let currentLang = 'en';
       const toastEl = document.getElementById('toast');
       let toastTimer = null;
 
@@ -1196,8 +1398,9 @@
 
       // Copy email buttons
       function copyEmail() {
+        const msg = TRANSLATIONS[currentLang].copiedToast;
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(EMAIL).then(() => showToast('Copied ' + EMAIL));
+          navigator.clipboard.writeText(EMAIL).then(() => showToast(msg));
         } else {
           showToast(EMAIL);
         }
@@ -1235,16 +1438,14 @@
       const filterBanner = document.getElementById('filterBanner');
       const filterLabel = document.getElementById('filterLabel');
       const clearFilterBtn = document.getElementById('clearFilterBtn');
-      let activeSkill = null;
-      let activeChipText = null;
+      let activeChipEl = null;
 
-      function applyFilter(skill, label) {
-        activeSkill = skill;
-        activeChipText = label;
+      function applyFilter(chipEl) {
+        activeChipEl = chipEl;
+        const skill = chipEl ? chipEl.dataset.skill : null;
+        const label = chipEl ? chipEl.textContent : null;
 
-        chips.forEach((c) => {
-          c.classList.toggle('active', skill !== null && c.dataset.skill === skill && c.textContent === label);
-        });
+        chips.forEach((c) => c.classList.toggle('active', c === chipEl));
 
         let matchCount = 0;
         roleCards.forEach((card) => {
@@ -1267,7 +1468,7 @@
         });
 
         if (skill) {
-          filterLabel.textContent = `Showing ${matchCount} matching role${matchCount === 1 ? '' : 's'} for "${label}"`;
+          filterLabel.textContent = TRANSLATIONS[currentLang].filterMatch(matchCount, label);
           filterBanner.classList.add('visible');
         } else {
           filterBanner.classList.remove('visible');
@@ -1276,17 +1477,67 @@
 
       chips.forEach((chip) => {
         chip.addEventListener('click', () => {
-          const skill = chip.dataset.skill;
-          const label = chip.textContent;
-          if (activeSkill === skill && activeChipText === label) {
-            applyFilter(null, null);
+          if (activeChipEl === chip) {
+            applyFilter(null);
           } else {
-            applyFilter(skill, label);
+            applyFilter(chip);
           }
         });
       });
 
-      clearFilterBtn.addEventListener('click', () => applyFilter(null, null));
+      clearFilterBtn.addEventListener('click', () => applyFilter(null));
+
+      // Language Switcher (EN / ES)
+      const langBtns = document.querySelectorAll('.lang-btn');
+
+      function setLanguage(lang, persist) {
+        if (!TRANSLATIONS[lang]) lang = 'en';
+        currentLang = lang;
+        const dict = TRANSLATIONS[lang];
+
+        document.documentElement.lang = lang;
+        document.title = dict.pageTitle;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.dataset.i18n;
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          const key = el.dataset.i18nHtml;
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+
+        langBtns.forEach((btn) => btn.classList.toggle('active', btn.dataset.lang === lang));
+
+        if (activeChipEl) {
+          applyFilter(activeChipEl);
+        }
+
+        if (persist) {
+          try { localStorage.setItem('cv-lang', lang); } catch (_) {}
+          const url = new URL(window.location.href);
+          if (lang === 'en') {
+            url.searchParams.delete('lang');
+          } else {
+            url.searchParams.set('lang', lang);
+          }
+          window.history.replaceState({}, '', url.toString());
+        }
+      }
+
+      langBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setLanguage(btn.dataset.lang, true));
+      });
+
+      // Initialize language from URL (?lang=es) or localStorage
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      let savedLang = null;
+      try { savedLang = localStorage.getItem('cv-lang'); } catch (_) {}
+      const initialLang = (urlLang === 'es' || urlLang === 'en') ? urlLang : (savedLang === 'es' ? 'es' : 'en');
+      if (initialLang !== 'en') {
+        setLanguage(initialLang, false);
+      }
     })();
   </script>
 </body>
